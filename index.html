@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twisted Sisters at Pub 21 — Burgers &amp; Cold Beer in Ada, MN</title>
+<meta name="description" content="Big homemade burgers, daily specials and cold beer at 107 4th Ave W, Ada, Minnesota. Open Tuesday through Saturday.">
+<meta name="theme-color" content="#7A1E1E">
+<style>
+/* ============================================================
+   DESIGN TOKENS — mesmo sistema do Kumpir
+   ============================================================ */
+:root{
+  --bordo:#7A1E1E;
+  --preto:#14100D;
+  --mostarda:#E8A227;
+  --creme:#F4E8B8;
+  --marfim:#ECE4D3;
+  --linha:#7A1E1E33;
+  --linha-clara:#F4E8B833;
+
+  --f-script:"Segoe Script","Brush Script MT","Snell Roundhand","Apple Chancery",cursive;
+  --f-cond:"Oswald","Barlow Condensed","Archivo Narrow","Arial Narrow","Helvetica Neue Condensed",Helvetica,Arial,sans-serif;
+  --f-serif:"Lora","Playfair Display",Georgia,"Times New Roman",serif;
+  --f-sans:"Inter","Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+
+  --h1:clamp(2.5rem,9vw,5rem);
+  --h2:clamp(2rem,6vw,3rem);
+  --h3:clamp(1.25rem,3.2vw,1.75rem);
+  --editorial:clamp(1rem,2.4vw,1.125rem);
+  --corpo:clamp(0.9375rem,2vw,1rem);
+  --label:clamp(0.6875rem,1.6vw,0.8125rem);
+
+  --s-1:.5rem;  --s-2:1rem;  --s-3:1.5rem;  --s-4:2rem;
+  --s-5:3rem;   --s-6:4rem;  --s-7:5rem;    --s-8:7.5rem;
+  --gutter:1.25rem;
+  --maxw:1200px;
+
+  --radius:2px;
+  --radius-pill:999px;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--marfim);color:var(--preto);
+  font-family:var(--f-sans);font-size:var(--corpo);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+ul{list-style:none;margin:0;padding:0;}
+a{color:inherit;}
+h1,h2,h3,p{margin:0;}
+
+:where(a,button,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--mostarda);outline-offset:3px;
+}
+.skip-link{
+  position:absolute;left:var(--s-2);top:-100px;z-index:200;
+  background:var(--bordo);color:var(--creme);
+  padding:.875rem 1.25rem;font-family:var(--f-sans);
+  font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em;
+  text-decoration:none;border-radius:var(--radius);transition:top .2s ease;
+}
+.skip-link:focus{top:var(--s-2);}
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);}
+.section{padding-block:var(--s-6);}
+.eyebrow{
+  font-family:var(--f-sans);font-size:var(--label);
+  text-transform:uppercase;letter-spacing:.12em;font-weight:600;
+  margin-bottom:var(--s-2);
+}
+.h1{
+  font-family:var(--f-cond);font-size:var(--h1);font-weight:700;
+  text-transform:uppercase;line-height:.95;letter-spacing:-.015em;
+}
+.h2{
+  font-family:var(--f-cond);font-size:var(--h2);font-weight:700;
+  text-transform:uppercase;line-height:1;letter-spacing:-.01em;
+}
+.h3{
+  font-family:var(--f-cond);font-size:var(--h3);font-weight:600;
+  text-transform:uppercase;line-height:1.1;letter-spacing:.01em;
+}
+.editorial{
+  font-family:var(--f-serif);font-style:italic;
+  font-size:var(--editorial);line-height:1.6;
+}
+.rule{border:0;border-top:1px solid var(--linha);margin:var(--s-4) 0;}
+.rule--light{border-top-color:var(--linha-clara);}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:.875rem 1.75rem;
+  font-family:var(--f-sans);font-size:.875rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.06em;
+  text-decoration:none;text-align:center;
+  border:1px solid transparent;border-radius:var(--radius);cursor:pointer;
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+}
+.btn--primary{background:var(--bordo);color:var(--creme);border-color:var(--bordo);}
+.btn--primary:hover,.btn--primary:focus-visible{background:transparent;color:var(--bordo);}
+.btn--secondary{background:transparent;color:var(--bordo);border-color:var(--bordo);}
+.btn--secondary:hover,.btn--secondary:focus-visible{background:var(--bordo);color:var(--creme);}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:var(--bordo);border-bottom:1px solid var(--linha-clara);
+}
+.header__inner{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:var(--s-2);min-height:64px;
+}
+.header__nav{width:100%;order:4;}
+.logo{
+  font-family:var(--f-script);font-size:clamp(1.375rem,4.5vw,1.75rem);
+  color:var(--creme);text-decoration:none;line-height:1;padding-block:.25rem;
+}
+.nav__toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;background:transparent;
+  border:1px solid var(--linha-clara);border-radius:var(--radius);
+  color:var(--creme);cursor:pointer;
+}
+.nav__toggle span{display:block;width:22px;height:2px;background:currentColor;position:relative;}
+.nav__toggle span::before,.nav__toggle span::after{
+  content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;
+  transition:transform .25s ease;
+}
+.nav__toggle span::before{top:-7px;}
+.nav__toggle span::after{top:7px;}
+.nav__toggle[aria-expanded="true"] span{background:transparent;}
+.nav__toggle[aria-expanded="true"] span::before{top:0;transform:rotate(45deg);}
+.nav__toggle[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg);}
+
+.nav__list{display:none;flex-direction:column;width:100%;padding-bottom:var(--s-2);}
+.nav__list.is-open{display:flex;}
+.nav__link{
+  display:flex;align-items:center;min-height:48px;padding:.5rem 0;
+  color:var(--creme);font-family:var(--f-sans);
+  font-size:.8125rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;text-decoration:none;
+  border-bottom:1px solid var(--linha-clara);transition:color .2s ease;
+}
+.nav__link:hover,.nav__link:focus-visible{color:var(--mostarda);}
+.nav__link[aria-current="true"]{color:var(--mostarda);}
+.header__call{
+  display:none;align-items:center;min-height:44px;
+  padding:.5rem 1rem;background:var(--mostarda);color:var(--preto);
+  font-family:var(--f-sans);font-size:.8125rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;text-decoration:none;
+  border:1px solid var(--mostarda);border-radius:var(--radius);
+  transition:background-color .2s ease,color .2s ease;
+}
+.header__call:hover,.header__call:focus-visible{background:transparent;color:var(--mostarda);}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{background:var(--creme);color:var(--bordo);padding-block:var(--s-6);}
+.hero__logo{
+  font-family:var(--f-script);font-size:clamp(2.5rem,12vw,4.5rem);
+  line-height:1;color:var(--bordo);margin-bottom:var(--s-2);
+}
+.hero__sub{
+  font-family:var(--f-sans);font-size:var(--label);
+  text-transform:uppercase;letter-spacing:.14em;font-weight:600;
+  margin-block:var(--s-3);color:var(--bordo);
+}
+.hero__text{
+  font-family:var(--f-serif);font-style:italic;
+  font-size:var(--editorial);line-height:1.6;
+  max-width:44ch;color:var(--preto);
+}
+.hero__actions{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4);}
+.hero__media{margin-top:var(--s-5);}
+.hero__media img{width:100%;border-radius:var(--radius);}
+
+/* ============================================================
+   SOBRE
+   ============================================================ */
+.about{background:var(--preto);color:var(--creme);}
+.about .h2{color:var(--creme);}
+.about .eyebrow{color:var(--mostarda);}
+.about p+p{margin-top:var(--s-3);}
+.about__text{max-width:62ch;}
+
+/* ============================================================
+   O SALÃO (mostarda)
+   ============================================================ */
+.room{background:var(--mostarda);color:var(--bordo);}
+.room .h2{color:var(--bordo);}
+.room .eyebrow{color:var(--preto);}
+.room__text{color:var(--preto);max-width:60ch;}
+.room__grid{display:grid;gap:var(--s-4);}
+.room__media img{width:100%;border-radius:var(--radius);}
+
+/* ============================================================
+   CARDÁPIO
+   ============================================================ */
+.menu{background:var(--marfim);color:var(--preto);}
+.menu .h2,.menu .eyebrow{color:var(--bordo);}
+.menu__list{display:grid;gap:var(--s-3);margin-top:var(--s-4);}
+.menu__card{
+  background:var(--creme);border:1px solid var(--linha);
+  border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.menu__figure{margin:0;background:var(--bordo);overflow:hidden;}
+.menu__figure img{width:100%;transition:transform .4s ease;}
+.menu__card:hover .menu__figure img,
+.menu__card:focus-within .menu__figure img{transform:scale(1.03);}
+.menu__body{padding:var(--s-3);display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.menu__name{
+  font-family:var(--f-cond);font-size:var(--h3);font-weight:600;
+  text-transform:uppercase;color:var(--bordo);line-height:1.1;
+}
+.menu__desc{color:var(--preto);}
+.menu__note{
+  margin-top:var(--s-4);font-family:var(--f-sans);font-size:var(--label);
+  text-transform:uppercase;letter-spacing:.09em;
+  color:var(--bordo);font-weight:600;max-width:64ch;line-height:1.7;
+}
+
+/* ============================================================
+   POR QUE VIR
+   ============================================================ */
+.why{background:var(--preto);color:var(--creme);}
+.why .h2{color:var(--creme);}
+.why .eyebrow{color:var(--mostarda);}
+.why__grid{display:grid;margin-top:var(--s-4);border-top:1px solid var(--linha-clara);}
+.why__item{padding-block:var(--s-3);border-bottom:1px solid var(--linha-clara);}
+.why__title{
+  font-family:var(--f-cond);font-size:var(--h3);font-weight:600;
+  text-transform:uppercase;color:var(--mostarda);line-height:1.1;margin-bottom:.375rem;
+}
+.why__desc{color:var(--creme);font-family:var(--f-serif);font-style:italic;line-height:1.6;}
+
+/* ============================================================
+   AVALIAÇÕES
+   ============================================================ */
+.reviews{background:var(--bordo);color:var(--creme);}
+.reviews .h2{color:var(--creme);}
+.reviews .eyebrow{color:var(--mostarda);}
+.reviews__badge{
+  display:inline-block;background:var(--creme);color:var(--bordo);
+  font-family:var(--f-sans);font-size:var(--label);font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:.625rem 1.125rem;border-radius:var(--radius);margin-top:var(--s-3);
+}
+.reviews__grid{display:grid;gap:var(--s-3);margin-top:var(--s-4);}
+.reviews__card{background:var(--preto);border-radius:var(--radius);padding:var(--s-3);margin:0;}
+.reviews__card blockquote{margin:0;}
+.reviews__card p{
+  font-family:var(--f-serif);font-style:italic;
+  font-size:var(--editorial);line-height:1.6;color:var(--creme);
+}
+.reviews__stars{color:var(--mostarda);font-size:1rem;letter-spacing:.15em;margin-bottom:var(--s-2);display:block;}
+
+/* ============================================================
+   VISITAR (mostarda)
+   ============================================================ */
+.visit{background:var(--mostarda);color:var(--bordo);}
+.visit .h2{color:var(--bordo);}
+.visit .eyebrow{color:var(--preto);}
+.visit__grid{display:grid;gap:var(--s-4);margin-top:var(--s-4);}
+.visit__block dt{
+  font-family:var(--f-sans);font-size:var(--label);font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--preto);margin-bottom:.5rem;
+}
+.visit__block dd{margin:0 0 var(--s-3);font-family:var(--f-sans);color:var(--preto);line-height:1.6;}
+.visit__block dd a{color:var(--bordo);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.visit__block dd a:hover,.visit__block dd a:focus-visible{color:var(--preto);}
+.visit__media img{width:100%;border-radius:var(--radius);}
+
+/* Mapa: fachada estática que carrega o Google Maps só ao clique */
+.map{margin:0;}
+.map__facade{
+  position:relative;display:block;width:100%;padding:0;
+  background:none;border:1px solid var(--bordo);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;
+}
+.map__facade img{display:block;width:100%;}
+.map__badge{
+  position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);
+  display:inline-flex;align-items:center;min-height:44px;
+  padding:.75rem 1.25rem;
+  background:var(--bordo);color:var(--creme);
+  font-family:var(--f-sans);font-size:.8125rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.06em;
+  border-radius:var(--radius);white-space:nowrap;
+  transition:background-color .2s ease,color .2s ease;
+}
+.map__facade:hover .map__badge,
+.map__facade:focus-visible .map__badge{background:var(--preto);color:var(--mostarda);}
+.map__frame{
+  width:100%;aspect-ratio:1/1;border:1px solid var(--bordo);
+  border-radius:var(--radius);display:block;
+}
+.map__actions{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2);}
+.map__note{
+  margin-top:var(--s-2);font-family:var(--f-sans);font-size:var(--label);
+  color:var(--preto);line-height:1.6;
+}
+
+.form{margin-top:var(--s-4);display:grid;gap:var(--s-3);max-width:34rem;}
+.form__title{color:var(--bordo);}
+.field{display:flex;flex-direction:column;gap:.375rem;}
+.field label{
+  font-family:var(--f-sans);font-size:var(--label);font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--preto);
+}
+.field input,.field textarea{
+  font-family:var(--f-sans);font-size:1rem;color:var(--preto);
+  background:transparent;border:0;border-bottom:1px solid var(--bordo);
+  border-radius:0;padding:.75rem .125rem;min-height:48px;
+}
+.field textarea{min-height:96px;resize:vertical;}
+.field input:focus,.field textarea:focus{
+  outline:none;border-bottom-width:2px;border-bottom-color:var(--preto);
+}
+.form__hint{font-size:var(--label);color:var(--preto);}
+
+/* ============================================================
+   CTA FINAL
+   ============================================================ */
+.cta{background:var(--creme);color:var(--bordo);text-align:center;}
+.cta .h2{color:var(--bordo);}
+.cta__text{
+  font-family:var(--f-serif);font-style:italic;font-size:var(--editorial);
+  line-height:1.6;color:var(--preto);max-width:48ch;margin:var(--s-3) auto 0;
+}
+.cta .btn{margin-top:var(--s-4);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{background:var(--preto);color:var(--creme);padding-block:var(--s-5);}
+.footer__logo{font-family:var(--f-script);font-size:1.625rem;color:var(--mostarda);margin-bottom:var(--s-3);}
+.footer__row{
+  font-family:var(--f-sans);font-size:var(--label);
+  text-transform:uppercase;letter-spacing:.09em;line-height:2;color:var(--creme);
+}
+.footer__row a{color:var(--creme);text-decoration:none;border-bottom:1px solid var(--linha-clara);}
+.footer__row a:hover,.footer__row a:focus-visible{color:var(--mostarda);border-bottom-color:var(--mostarda);}
+.footer__social{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-3);}
+.footer__social a{
+  display:inline-flex;align-items:center;min-height:44px;
+  font-family:var(--f-sans);font-size:var(--label);font-weight:600;
+  text-transform:uppercase;letter-spacing:.09em;
+}
+
+/* ============================================================
+   ANIMAÇÕES
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.is-visible{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;}
+  .reveal{opacity:1;transform:none;}
+}
+
+/* ============================================================
+   TABLET (>= 768px)
+   ============================================================ */
+@media (min-width:768px){
+  :root{--gutter:2.5rem;}
+  .section{padding-block:var(--s-7);}
+  .header__inner{min-height:76px;}
+  .nav__toggle{display:none;}
+  .header__call{display:inline-flex;}
+  .header__nav{width:auto;order:0;}
+  .nav__list{display:flex!important;flex-direction:row;align-items:center;gap:var(--s-4);width:auto;padding-bottom:0;}
+  .nav__link{border-bottom:0;min-height:44px;padding:0;}
+  .hero{padding-block:var(--s-7);}
+  .hero__inner{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-5);align-items:center;}
+  .hero__media{margin-top:0;}
+  .menu__list{grid-template-columns:repeat(2,1fr);}
+  .why__grid{grid-template-columns:repeat(2,1fr);column-gap:var(--s-5);}
+  .reviews__grid{grid-template-columns:repeat(3,1fr);}
+  .visit__grid{grid-template-columns:1fr 1fr;gap:var(--s-5);}
+  .room__grid{grid-template-columns:.95fr 1.05fr;align-items:center;gap:var(--s-5);}
+}
+
+/* ============================================================
+   DESKTOP (>= 1120px)
+   ============================================================ */
+@media (min-width:1120px){
+  :root{--gutter:4rem;}
+  .section{padding-block:var(--s-8);}
+  .menu__list{grid-template-columns:repeat(4,1fr);}
+  .why__grid{grid-template-columns:repeat(3,1fr);}
+  .hero__inner{gap:var(--s-6);}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="#hero">Twisted Sisters</a>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a class="header__call" href="tel:+12187843252">Call (218) 784-3252</a>
+      <button class="nav__toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Open navigation menu">
+        <span></span>
+      </button>
+    </div>
+    <nav class="header__nav" aria-label="Main navigation">
+      <ul class="nav__list" id="navList">
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#menu">Burgers</a></li>
+        <li><a class="nav__link" href="#reviews">Reviews</a></li>
+        <li><a class="nav__link" href="#visit">Stop In</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__inner">
+      <div>
+        <p class="hero__logo">Twisted Sisters</p>
+        <h1 class="h1" id="hero-title">Twisted Sisters at Pub 21</h1>
+        <p class="hero__sub">Burgers, Cold Beer &amp; Good Company in Ada</p>
+        <p class="hero__text">Big homemade burgers, a daily special worth driving in for, and the prettiest old bar in Norman County. Pull up a stool.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#menu">See the Burgers</a>
+          <a class="btn btn--secondary" href="#visit">Get Directions</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNjQwIiByb2xlPSJpbWciPiA8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjY0MCIgZmlsbD0iIzdBMUUxRSIvPiA8Y2lyY2xlIGN4PSIzMzAiIGN5PSIzMzAiIHI9IjI1MCIgZmlsbD0iIzE0MTAwRCIgb3BhY2l0eT0iMC4zIi8+IDxwYXRoIGQ9Ik0xNjIuNSAzNzMuNSBoMzE1LjAgYTEyIDEyIDAgMCAxIC0xMiAxNCBoLTI5MS4wIGExMiAxMiAwIDAgMSAtMTIgLTE0IHoiIGZpbGw9IiNBOTZDMjUiLz48cmVjdCB4PSIxNTYuMiIgeT0iMzU2LjciIHdpZHRoPSIzMjcuNiIgaGVpZ2h0PSIyNy4zIiByeD0iMTMuNjUiIGZpbGw9IiM1RTJBMTIiLz48cGF0aCBkPSJNMTUyLjAgMzQ2LjIgbDc4Ljc1IDE0LjcwMDAwMDAwMDAwMDAwMSBsNzguNzUgLTEwLjUgbDc4Ljc1IDEyLjYwMDAwMDAwMDAwMDAwMSBsNzguNzUgLTguNCB2MTAuNSBoLTMzNi4wIHoiIGZpbGw9IiNGMkMxNUUiLz48cmVjdCB4PSIxNTYuMiIgeT0iMzEyLjYiIHdpZHRoPSIzMjcuNiIgaGVpZ2h0PSIyNy4zIiByeD0iMTMuNjUiIGZpbGw9IiM1RTJBMTIiLz48cGF0aCBkPSJNMTUyLjAgMzAyLjEgbDc4Ljc1IDE0LjcwMDAwMDAwMDAwMDAwMSBsNzguNzUgLTEwLjUgbDc4Ljc1IDEyLjYwMDAwMDAwMDAwMDAwMSBsNzguNzUgLTguNCB2MTAuNSBoLTMzNi4wIHoiIGZpbGw9IiNGMkMxNUUiLz48cGF0aCBkPSJNMTQ3LjggMjg1LjMwMDAwMDAwMDAwMDA3IHE3OC43NSAtMTguOTAwMDAwMDAwMDAwMDAyIDE1Ny41IDAgcTc4Ljc1IDE4LjkwMDAwMDAwMDAwMDAwMiAxNzIuMiAtNC4yIHYxMi42MDAwMDAwMDAwMDAwMDEgaC0zNDQuNCB6IiBmaWxsPSIjM0Y2QjJFIi8+PHJlY3QgeD0iMTYyLjUiIHk9IjI1MS43MDAwMDAwMDAwMDAwNSIgd2lkdGg9IjMxNS4wIiBoZWlnaHQ9IjE2LjgiIHJ4PSI4LjQiIGZpbGw9IiNCMjNBMkEiLz48cGF0aCBkPSJNMTYyLjUgMjUzLjgwMDAwMDAwMDAwMDA0IGExNTcuNSA2MC45MDAwMDAwMDAwMDAwMDYgMCAwIDEgMzE1LjAgMCB6IiBmaWxsPSIjQzk4QTNDIi8+PGNpcmNsZSBjeD0iMjQ2LjUiIGN5PSIyMjYuNTAwMDAwMDAwMDAwMDMiIHI9IjQuNzI1MDAwMDAwMDAwMDAwNSIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjI5OS4wIiBjeT0iMjEzLjkwMDAwMDAwMDAwMDAzIiByPSI0LjcyNTAwMDAwMDAwMDAwMDUiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIzNTUuNyIgY3k9IjIyMi4zMDAwMDAwMDAwMDAwNCIgcj0iNC43MjUwMDAwMDAwMDAwMDA1IiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+PGNpcmNsZSBjeD0iMzk5LjgiIGN5PSIyMzQuOTAwMDAwMDAwMDAwMDMiIHI9IjQuNzI1MDAwMDAwMDAwMDAwNSIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjMyNC4yIiBjeT0iMjM5LjEwMDAwMDAwMDAwMDA1IiByPSI0LjcyNTAwMDAwMDAwMDAwMDUiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIyNzEuNyIgY3k9IjI0My4zMDAwMDAwMDAwMDAwNCIgcj0iNC43MjUwMDAwMDAwMDAwMDA1IiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+IDxnPiA8cGF0aCBkPSJNNjAwIDIyMCBoMTMwIHYyNTAgYTMwIDMwIDAgMCAxIC0zMCAzMCBoLTcwIGEzMCAzMCAwIDAgMSAtMzAgLTMwIHoiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuMjUiLz4gPHBhdGggZD0iTTYwMCAzMDAgaDEzMCB2MTcwIGEzMCAzMCAwIDAgMSAtMzAgMzAgaC03MCBhMzAgMzAgMCAwIDEgLTMwIC0zMCB6IiBmaWxsPSIjRThBMjI3Ii8+IDxlbGxpcHNlIGN4PSI2NjUiIGN5PSIyMjIiIHJ4PSI2NSIgcnk9IjE4IiBmaWxsPSIjRjRFOEI4Ii8+IDxwYXRoIGQ9Ik02MDQgMjMyIHExOCAyNiAwIDUyIHEtMTggMjYgMCA1MiIgc3Ryb2tlPSIjRjRFOEI4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuMzUiLz4gPC9nPiA8cmVjdCB4PSI3MCIgeT0iNTIwIiB3aWR0aD0iNjYwIiBoZWlnaHQ9IjE0IiByeD0iNCIgZmlsbD0iIzE0MTAwRCIvPiA8ZmlsdGVyIGlkPSJnIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIzIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNnKSIgb3BhY2l0eT0iMC4wNiIvPiA8L3N2Zz4=" width="800" height="640" loading="lazy" decoding="async" alt="Illustration of a tall double cheeseburger with bacon, melted cheese, lettuce and tomato on a sesame bun, next to a frosted glass of beer.">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap reveal">
+      <p class="eyebrow">About us</p>
+      <h2 class="h2" id="about-title">Ada's Favorite Bar</h2>
+      <hr class="rule rule--light">
+      <div class="about__text editorial">
+        <p>We're a small-town bar and grill on 4th Avenue West, and we cook everything the way we'd cook it at home. Big burgers, homemade daily specials, cold beer and a bloody mary people keep coming back for.</p>
+        <p>Come in for lunch, stay for trivia, catch the game, or grab it to go. Whatever you're here for, you'll get it fast and you'll get it friendly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. THE ROOM -->
+  <section class="section room" id="room" aria-labelledby="room-title">
+    <div class="wrap room__grid reveal">
+      <div class="room__media">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNzIwIiByb2xlPSJpbWciPiA8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjcyMCIgZmlsbD0iI0Y0RThCOCIvPiA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iIzdBMUUxRSIvPiA8ZyBzdHJva2U9IiNFOEEyMjciIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC45Ij4gPHBhdGggZD0iTTAgNjAgSDcyMCIvPjxwYXRoIGQ9Ik0wIDEzMCBINzIwIi8+PHBhdGggZD0iTTAgMjAwIEg3MjAiLz4gPHBhdGggZD0iTTkwIDAgVjI1MCIvPjxwYXRoIGQ9Ik0yNzAgMCBWMjUwIi8+PHBhdGggZD0iTTQ1MCAwIFYyNTAiLz48cGF0aCBkPSJNNjMwIDAgVjI1MCIvPiA8L2c+IDxnIGZpbGw9IiNFOEEyMjciIG9wYWNpdHk9IjAuODUiPiA8Y2lyY2xlIGN4PSIxODAiIGN5PSI5NSIgcj0iMTYiLz48Y2lyY2xlIGN4PSIzNjAiIGN5PSI5NSIgcj0iMTYiLz48Y2lyY2xlIGN4PSI1NDAiIGN5PSI5NSIgcj0iMTYiLz4gPGNpcmNsZSBjeD0iMTgwIiBjeT0iMTY1IiByPSIxNiIvPjxjaXJjbGUgY3g9IjM2MCIgY3k9IjE2NSIgcj0iMTYiLz48Y2lyY2xlIGN4PSI1NDAiIGN5PSIxNjUiIHI9IjE2Ii8+IDxjaXJjbGUgY3g9IjkwIiBjeT0iMTMwIiByPSIxMCIvPjxjaXJjbGUgY3g9IjI3MCIgY3k9IjEzMCIgcj0iMTAiLz48Y2lyY2xlIGN4PSI0NTAiIGN5PSIxMzAiIHI9IjEwIi8+PGNpcmNsZSBjeD0iNjMwIiBjeT0iMTMwIiByPSIxMCIvPiA8L2c+IDxyZWN0IHg9IjAiIHk9IjI1MCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSIyNiIgZmlsbD0iIzVFMkExMiIvPiA8cmVjdCB4PSI0MCIgeT0iMzAwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjIzMCIgZmlsbD0iIzVFMkExMiIvPiA8cmVjdCB4PSI2MCIgeT0iMzE4IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjQTk2QzI1Ii8+IDxnIGZpbGw9IiMxNDEwMEQiIG9wYWNpdHk9IjAuNzUiPiA8cmVjdCB4PSI5MCIgeT0iMzUwIiB3aWR0aD0iMjYiIGhlaWdodD0iOTAiIHJ4PSI2Ii8+PHJlY3QgeD0iMTQwIiB5PSIzNjIiIHdpZHRoPSIyMiIgaGVpZ2h0PSI3OCIgcng9IjYiLz4gPHJlY3QgeD0iMTg2IiB5PSIzNDQiIHdpZHRoPSIzMCIgaGVpZ2h0PSI5NiIgcng9IjYiLz48cmVjdCB4PSIyNDAiIHk9IjM1OCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjgyIiByeD0iNiIvPiA8cmVjdCB4PSIyODgiIHk9IjM1MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjkwIiByeD0iNiIvPjxyZWN0IHg9IjMzOCIgeT0iMzY2IiB3aWR0aD0iMjIiIGhlaWdodD0iNzQiIHJ4PSI2Ii8+IDxyZWN0IHg9IjM4NCIgeT0iMzQ2IiB3aWR0aD0iMjgiIGhlaWdodD0iOTQiIHJ4PSI2Ii8+PHJlY3QgeD0iNDM2IiB5PSIzNTgiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4MiIgcng9IjYiLz4gPHJlY3QgeD0iNDg0IiB5PSIzNTIiIHdpZHRoPSIyNiIgaGVpZ2h0PSI4OCIgcng9IjYiLz48cmVjdCB4PSI1MzQiIHk9IjM2NCIgd2lkdGg9IjIyIiBoZWlnaHQ9Ijc2IiByeD0iNiIvPiA8cmVjdCB4PSI1ODAiIHk9IjM0OCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjkyIiByeD0iNiIvPiA8L2c+IDxyZWN0IHg9IjQwIiB5PSI0NjAiIHdpZHRoPSI2NDAiIGhlaWdodD0iMTgiIGZpbGw9IiNBOTZDMjUiLz4gPHJlY3QgeD0iMCIgeT0iNTMwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjQ2IiBmaWxsPSIjQzk4QTNDIi8+IDxyZWN0IHg9IjAiIHk9IjU3NiIgd2lkdGg9IjcyMCIgaGVpZ2h0PSIxNDQiIGZpbGw9IiNFQ0U0RDMiLz4gPGcgZmlsbD0iIzVFMkExMiI+IDxyZWN0IHg9IjExMCIgeT0iNjAwIiB3aWR0aD0iMjQiIGhlaWdodD0iMTIwIiByeD0iNiIvPjxyZWN0IHg9Ijk4IiB5PSI1OTIiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNCIgcng9IjYiLz4gPHJlY3QgeD0iMzMwIiB5PSI2MDAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMjAiIHJ4PSI2Ii8+PHJlY3QgeD0iMzE4IiB5PSI1OTIiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNCIgcng9IjYiLz4gPHJlY3QgeD0iNTUwIiB5PSI2MDAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxMjAiIHJ4PSI2Ii8+PHJlY3QgeD0iNTM4IiB5PSI1OTIiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNCIgcng9IjYiLz4gPC9nPiA8ZmlsdGVyIGlkPSJnIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIzIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNnKSIgb3BhY2l0eT0iMC4wNSIvPiA8L3N2Zz4=" width="720" height="720" loading="lazy" decoding="async" alt="Illustration of an ornate pressed-tin bar ceiling above a carved wooden back bar lined with bottles and glassware.">
+      </div>
+      <div>
+        <p class="eyebrow">The room</p>
+        <h2 class="h2" id="room-title">That Ceiling, Though</h2>
+        <hr class="rule">
+        <p class="room__text editorial">Folks walk in for a burger and end up looking up. The original ornate tin ceiling and the old wooden back bar have been here a lot longer than we have, and we intend to keep them that way. It's the kind of room you can't build new.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MENU -->
+  <section class="section menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap reveal">
+      <p class="eyebrow">What we're known for</p>
+      <h2 class="h2" id="menu-title">The Burgers</h2>
+      <hr class="rule">
+      <ul class="menu__list">
+        <li class="menu__card">
+          <figure class="menu__figure">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDIwIiByb2xlPSJpbWciPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDIwIiBmaWxsPSIjN0ExRTFFIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjE1IiByPSIxNjAiIGZpbGw9IiMxNDEwMEQiIG9wYWNpdHk9IjAuMjUiLz48cGF0aCBkPSJNMTc3LjAgMjQ3LjQgaDI0NS45OTk5OTk5OTk5OTk5NyBhMTIgMTIgMCAwIDEgLTEyIDE0IGgtMjIxLjk5OTk5OTk5OTk5OTk3IGExMiAxMiAwIDAgMSAtMTIgLTE0IHoiIGZpbGw9IiNBOTZDMjUiLz48cmVjdCB4PSIxNzIuMDgiIHk9IjIzNC4yOCIgd2lkdGg9IjI1NS44Mzk5OTk5OTk5OTk5NyIgaGVpZ2h0PSIyMS4zMiIgcng9IjEwLjY2IiBmaWxsPSIjNUUyQTEyIi8+PHBhdGggZD0iTTE2OC44IDIyNi4wNzk5OTk5OTk5OTk5OCBsNjEuNDk5OTk5OTk5OTk5OTkgMTEuNDc5OTk5OTk5OTk5OTk5IGw2MS40OTk5OTk5OTk5OTk5OSAtOC4yIGw2MS40OTk5OTk5OTk5OTk5OSA5Ljg0IGw2MS40OTk5OTk5OTk5OTk5OSAtNi41NiB2OC4yIGgtMjYyLjQgeiIgZmlsbD0iI0YyQzE1RSIvPjxwYXRoIGQ9Ik0xNjUuNTIgMjEyLjk2IHE2MS40OTk5OTk5OTk5OTk5OSAtMTQuNzYgMTIyLjk5OTk5OTk5OTk5OTk5IDAgcTYxLjQ5OTk5OTk5OTk5OTk5IDE0Ljc2IDEzNC40OCAtMy4yOCB2OS44NCBoLTI2OC45NiB6IiBmaWxsPSIjM0Y2QjJFIi8+PHJlY3QgeD0iMTc3LjAiIHk9IjE4Ni43MiIgd2lkdGg9IjI0NS45OTk5OTk5OTk5OTk5NyIgaGVpZ2h0PSIxMy4xMiIgcng9IjYuNTYiIGZpbGw9IiNCMjNBMkEiLz48cGF0aCBkPSJNMTc3LjAgMTg4LjM2IGExMjIuOTk5OTk5OTk5OTk5OTkgNDcuNTU5OTk5OTk5OTk5OTk1IDAgMCAxIDI0NS45OTk5OTk5OTk5OTk5NyAwIHoiIGZpbGw9IiNDOThBM0MiLz48Y2lyY2xlIGN4PSIyNDIuNiIgY3k9IjE2Ny4wNDAwMDAwMDAwMDAwMiIgcj0iMy42OSIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjI4My42IiBjeT0iMTU3LjIwMDAwMDAwMDAwMDAyIiByPSIzLjY5IiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+PGNpcmNsZSBjeD0iMzI3Ljg4IiBjeT0iMTYzLjc2MDAwMDAwMDAwMDAyIiByPSIzLjY5IiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+PGNpcmNsZSBjeD0iMzYyLjMyIiBjeT0iMTczLjYiIHI9IjMuNjkiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIzMDMuMjgiIGN5PSIxNzYuODgiIHI9IjMuNjkiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIyNjIuMjgiIGN5PSIxODAuMTYiIHI9IjMuNjkiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48cGF0aCBkPSJNMTcwIDE1MCBxMTggLTE0IDM2IDAgcTE4IDE0IDM2IDAiIHN0cm9rZT0iIzhBM0EyMiIgc3Ryb2tlLXdpZHRoPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTI0MCAxNTAgcTE4IC0xNCAzNiAwIHExOCAxNCAzNiAwIiBzdHJva2U9IiM4QTNBMjIiIHN0cm9rZS13aWR0aD0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMTAgMTUwIHExOCAtMTQgMzYgMCBxMTggMTQgMzYgMCIgc3Ryb2tlPSIjOEEzQTIyIiBzdHJva2Utd2lkdGg9IjExIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZmlsdGVyIGlkPSJnIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIzIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNnKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==" width="600" height="420" loading="lazy" decoding="async" alt="Illustration of a burger topped with thick strips of caramelized bacon.">
+          </figure>
+          <div class="menu__body">
+            <h3 class="menu__name">The Twisted Burger</h3>
+            <p class="menu__desc">our namesake, piled with caramelized bacon</p>
+          </div>
+        </li>
+        <li class="menu__card">
+          <figure class="menu__figure">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDIwIiByb2xlPSJpbWciPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDIwIiBmaWxsPSIjRThBMjI3Ii8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjE1IiByPSIxNjAiIGZpbGw9IiM3QTFFMUUiIG9wYWNpdHk9IjAuMTgiLz48cGF0aCBkPSJNMTYzLjAgMjQ5LjYgaDIzNC4wIGExMiAxMiAwIDAgMSAtMTIgMTQgaC0yMTAuMCBhMTIgMTIgMCAwIDEgLTEyIC0xNCB6IiBmaWxsPSIjQTk2QzI1Ii8+PHJlY3QgeD0iMTU4LjMyIiB5PSIyMzcuMTIiIHdpZHRoPSIyNDMuMzYiIGhlaWdodD0iMjAuMjgiIHJ4PSIxMC4xNCIgZmlsbD0iIzVFMkExMiIvPjxwYXRoIGQ9Ik0xNTUuMiAyMjkuMzIgbDU4LjUgMTAuOTIgbDU4LjUgLTcuODAwMDAwMDAwMDAwMDAxIGw1OC41IDkuMzYgbDU4LjUgLTYuMjQgdjcuODAwMDAwMDAwMDAwMDAxIGgtMjQ5LjYgeiIgZmlsbD0iI0YyQzE1RSIvPjxwYXRoIGQ9Ik0xNTIuMDggMjE2Ljg0IHE1OC41IC0xNC4wNDAwMDAwMDAwMDAwMDEgMTE3LjAgMCBxNTguNSAxNC4wNDAwMDAwMDAwMDAwMDEgMTI3LjkyIC0zLjEyIHY5LjM2IGgtMjU1Ljg0IHoiIGZpbGw9IiMzRjZCMkUiLz48cmVjdCB4PSIxNjMuMCIgeT0iMTkxLjg4MDAwMDAwMDAwMDAyIiB3aWR0aD0iMjM0LjAiIGhlaWdodD0iMTIuNDgiIHJ4PSI2LjI0IiBmaWxsPSIjQjIzQTJBIi8+PHBhdGggZD0iTTE2My4wIDE5My40NDAwMDAwMDAwMDAwMyBhMTE3LjAgNDUuMjQgMCAwIDEgMjM0LjAgMCB6IiBmaWxsPSIjQzk4QTNDIi8+PGNpcmNsZSBjeD0iMjI1LjQiIGN5PSIxNzMuMTYwMDAwMDAwMDAwMDMiIHI9IjMuNTEwMDAwMDAwMDAwMDAwMiIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjI2NC40IiBjeT0iMTYzLjgwMDAwMDAwMDAwMDA0IiByPSIzLjUxMDAwMDAwMDAwMDAwMDIiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIzMDYuNTIiIGN5PSIxNzAuMDQwMDAwMDAwMDAwMDIiIHI9IjMuNTEwMDAwMDAwMDAwMDAwMiIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjMzOS4yOCIgY3k9IjE3OS40MDAwMDAwMDAwMDAwMyIgcj0iMy41MTAwMDAwMDAwMDAwMDAyIiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+PGNpcmNsZSBjeD0iMjgzLjEyIiBjeT0iMTgyLjUyMDAwMDAwMDAwMDA0IiByPSIzLjUxMDAwMDAwMDAwMDAwMDIiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIyNDQuMTIiIGN5PSIxODUuNjQwMDAwMDAwMDAwMDQiIHI9IjMuNTEwMDAwMDAwMDAwMDAwMiIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxnPjxyZWN0IHg9IjQ1MiIgeT0iMTIwIiB3aWR0aD0iODYiIGhlaWdodD0iMTgwIiByeD0iOCIgZmlsbD0iIzE0MTAwRCIvPjxyZWN0IHg9IjQ3MCIgeT0iODYiIHdpZHRoPSI1MCIgaGVpZ2h0PSI0NCIgcng9IjYiIGZpbGw9IiMxNDEwMEQiLz48cmVjdCB4PSI0NjIiIHk9IjE3MCIgd2lkdGg9IjY2IiBoZWlnaHQ9Ijg2IiByeD0iNCIgZmlsbD0iI0Y0RThCOCIvPjwvZz48ZmlsdGVyIGlkPSJnIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIzIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNnKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==" width="600" height="420" loading="lazy" decoding="async" alt="Illustration of a burger glazed in dark whiskey sauce beside a bottle.">
+          </figure>
+          <div class="menu__body">
+            <h3 class="menu__name">Jack Daniel's Burger</h3>
+            <p class="menu__desc">the one people drive in for</p>
+          </div>
+        </li>
+        <li class="menu__card">
+          <figure class="menu__figure">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDIwIiByb2xlPSJpbWciPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDIwIiBmaWxsPSIjMTQxMDBEIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjE1IiByPSIxNjAiIGZpbGw9IiM3QTFFMUUiIG9wYWNpdHk9IjAuNCIvPjxwYXRoIGQ9Ik0xODMuMCAyMjkuNiBoMjM0LjAgYTEyIDEyIDAgMCAxIC0xMiAxNCBoLTIxMC4wIGExMiAxMiAwIDAgMSAtMTIgLTE0IHoiIGZpbGw9IiNBOTZDMjUiLz48cmVjdCB4PSIxNzguMzIiIHk9IjIxNy4xMiIgd2lkdGg9IjI0My4zNiIgaGVpZ2h0PSIyMC4yOCIgcng9IjEwLjE0IiBmaWxsPSIjNUUyQTEyIi8+PHBhdGggZD0iTTE3NS4yIDIwOS4zMiBsNTguNSAxMC45MiBsNTguNSAtNy44MDAwMDAwMDAwMDAwMDEgbDU4LjUgOS4zNiBsNTguNSAtNi4yNCB2Ny44MDAwMDAwMDAwMDAwMDEgaC0yNDkuNiB6IiBmaWxsPSIjRjJDMTVFIi8+PHJlY3QgeD0iMTc4LjMyIiB5PSIxODQuMzYiIHdpZHRoPSIyNDMuMzYiIGhlaWdodD0iMjAuMjgiIHJ4PSIxMC4xNCIgZmlsbD0iIzVFMkExMiIvPjxwYXRoIGQ9Ik0xNzUuMiAxNzYuNTYgbDU4LjUgMTAuOTIgbDU4LjUgLTcuODAwMDAwMDAwMDAwMDAxIGw1OC41IDkuMzYgbDU4LjUgLTYuMjQgdjcuODAwMDAwMDAwMDAwMDAxIGgtMjQ5LjYgeiIgZmlsbD0iI0YyQzE1RSIvPjxwYXRoIGQ9Ik0xNzIuMDggMTY0LjA4IHE1OC41IC0xNC4wNDAwMDAwMDAwMDAwMDEgMTE3LjAgMCBxNTguNSAxNC4wNDAwMDAwMDAwMDAwMDEgMTI3LjkyIC0zLjEyIHY5LjM2IGgtMjU1Ljg0IHoiIGZpbGw9IiMzRjZCMkUiLz48cmVjdCB4PSIxODMuMCIgeT0iMTM5LjEyMDAwMDAwMDAwMDAzIiB3aWR0aD0iMjM0LjAiIGhlaWdodD0iMTIuNDgiIHJ4PSI2LjI0IiBmaWxsPSIjQjIzQTJBIi8+PHBhdGggZD0iTTE4My4wIDE0MC42ODAwMDAwMDAwMDAwNCBhMTE3LjAgNDUuMjQgMCAwIDEgMjM0LjAgMCB6IiBmaWxsPSIjQzk4QTNDIi8+PGNpcmNsZSBjeD0iMjQ1LjQiIGN5PSIxMjAuNDAwMDAwMDAwMDAwMDMiIHI9IjMuNTEwMDAwMDAwMDAwMDAwMiIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjI4NC40IiBjeT0iMTExLjA0MDAwMDAwMDAwMDAyIiByPSIzLjUxMDAwMDAwMDAwMDAwMDIiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIzMjYuNTIiIGN5PSIxMTcuMjgwMDAwMDAwMDAwMDMiIHI9IjMuNTEwMDAwMDAwMDAwMDAwMiIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjM1OS4yOCIgY3k9IjEyNi42NDAwMDAwMDAwMDAwMyIgcj0iMy41MTAwMDAwMDAwMDAwMDAyIiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+PGNpcmNsZSBjeD0iMzAzLjEyIiBjeT0iMTI5Ljc2MDAwMDAwMDAwMDAyIiByPSIzLjUxMDAwMDAwMDAwMDAwMDIiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIyNjQuMTIiIGN5PSIxMzIuODgwMDAwMDAwMDAwMDIiIHI9IjMuNTEwMDAwMDAwMDAwMDAwMiIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxnIGZpbGw9IiNBOTZDMjUiPjxlbGxpcHNlIGN4PSIxNTAiIGN5PSIzNTIiIHJ4PSIzMCIgcnk9IjIwIi8+PHJlY3QgeD0iMTQ0IiB5PSIzNTIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIyMiIgcng9IjUiLz48ZWxsaXBzZSBjeD0iNDUyIiBjeT0iMzU4IiByeD0iMjYiIHJ5PSIxNyIvPjxyZWN0IHg9IjQ0NyIgeT0iMzU4IiB3aWR0aD0iMTEiIGhlaWdodD0iMTkiIHJ4PSI1Ii8+PC9nPjxmaWx0ZXIgaWQ9ImciPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjkiIG51bU9jdGF2ZXM9IjMiLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjA1Ii8+PC9zdmc+" width="600" height="420" loading="lazy" decoding="async" alt="Illustration of a double burger with two cheese slices, bacon and sautéed mushrooms.">
+          </figure>
+          <div class="menu__body">
+            <h3 class="menu__name">Double Cheese Bacon Mushroom</h3>
+            <p class="menu__desc">exactly what it says, twice over</p>
+          </div>
+        </li>
+        <li class="menu__card">
+          <figure class="menu__figure">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDIwIiByb2xlPSJpbWciPjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDIwIiBmaWxsPSIjRjRFOEI4Ii8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMjE1IiByPSIxNjUiIGZpbGw9IiNFOEEyMjciIG9wYWNpdHk9IjAuNiIvPjxwYXRoIGQ9Ik0xOTIuMCAyMDUuNCBoMjE2LjAgYTEyIDEyIDAgMCAxIC0xMiAxNCBoLTE5Mi4wIGExMiAxMiAwIDAgMSAtMTIgLTE0IHoiIGZpbGw9IiNBOTZDMjUiLz48cmVjdCB4PSIxODcuNjgiIHk9IjE5My44OCIgd2lkdGg9IjIyNC42NCIgaGVpZ2h0PSIxOC43MiIgcng9IjkuMzYiIGZpbGw9IiM1RTJBMTIiLz48cGF0aCBkPSJNMTg0LjggMTg2LjY4IGw1NC4wIDEwLjA4IGw1NC4wIC03LjE5OTk5OTk5OTk5OTk5OSBsNTQuMCA4LjY0IGw1NC4wIC01Ljc2IHY3LjE5OTk5OTk5OTk5OTk5OSBoLTIzMC40IHoiIGZpbGw9IiNGMkMxNUUiLz48cmVjdCB4PSIxODcuNjgiIHk9IjE2My42NCIgd2lkdGg9IjIyNC42NCIgaGVpZ2h0PSIxOC43MiIgcng9IjkuMzYiIGZpbGw9IiM1RTJBMTIiLz48cGF0aCBkPSJNMTg0LjggMTU2LjQ0IGw1NC4wIDEwLjA4IGw1NC4wIC03LjE5OTk5OTk5OTk5OTk5OSBsNTQuMCA4LjY0IGw1NC4wIC01Ljc2IHY3LjE5OTk5OTk5OTk5OTk5OSBoLTIzMC40IHoiIGZpbGw9IiNGMkMxNUUiLz48cmVjdCB4PSIxODcuNjgiIHk9IjEzMy4zOTk5OTk5OTk5OTk5OCIgd2lkdGg9IjIyNC42NCIgaGVpZ2h0PSIxOC43MiIgcng9IjkuMzYiIGZpbGw9IiM1RTJBMTIiLz48cGF0aCBkPSJNMTg0LjggMTI2LjE5OTk5OTk5OTk5OTk3IGw1NC4wIDEwLjA4IGw1NC4wIC03LjE5OTk5OTk5OTk5OTk5OSBsNTQuMCA4LjY0IGw1NC4wIC01Ljc2IHY3LjE5OTk5OTk5OTk5OTk5OSBoLTIzMC40IHoiIGZpbGw9IiNGMkMxNUUiLz48cGF0aCBkPSJNMTgxLjkyIDExNC42Nzk5OTk5OTk5OTk5OCBxNTQuMCAtMTIuOTU5OTk5OTk5OTk5OTk5IDEwOC4wIDAgcTU0LjAgMTIuOTU5OTk5OTk5OTk5OTk5IDExOC4wOCAtMi44OCB2OC42NCBoLTIzNi4xNiB6IiBmaWxsPSIjM0Y2QjJFIi8+PHJlY3QgeD0iMTkyLjAiIHk9IjkxLjYzOTk5OTk5OTk5OTk5IiB3aWR0aD0iMjE2LjAiIGhlaWdodD0iMTEuNTIiIHJ4PSI1Ljc2IiBmaWxsPSIjQjIzQTJBIi8+PHBhdGggZD0iTTE5Mi4wIDkzLjA3OTk5OTk5OTk5OTk4IGExMDguMCA0MS43NiAwIDAgMSAyMTYuMCAwIHoiIGZpbGw9IiNDOThBM0MiLz48Y2lyY2xlIGN4PSIyNDkuNiIgY3k9Ijc0LjM1OTk5OTk5OTk5OTk5IiByPSIzLjIzOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIyODUuNiIgY3k9IjY1LjcyIiByPSIzLjIzOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48Y2lyY2xlIGN4PSIzMjQuNDgiIGN5PSI3MS40Nzk5OTk5OTk5OTk5OSIgcj0iMy4yMzk5OTk5OTk5OTk5OTk4IiBmaWxsPSIjRjRFOEI4IiBvcGFjaXR5PSIwLjg1Ii8+PGNpcmNsZSBjeD0iMzU0LjcyIiBjeT0iODAuMTE5OTk5OTk5OTk5OTkiIHI9IjMuMjM5OTk5OTk5OTk5OTk5OCIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjMwMi44OCIgY3k9IjgzLjAiIHI9IjMuMjM5OTk5OTk5OTk5OTk5OCIgZmlsbD0iI0Y0RThCOCIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9IjI2Ni44OCIgY3k9Ijg1Ljg4IiByPSIzLjIzOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiNGNEU4QjgiIG9wYWNpdHk9IjAuODUiLz48ZmlsdGVyIGlkPSJnIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PY3RhdmVzPSIzIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNnKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==" width="600" height="420" loading="lazy" decoding="async" alt="Illustration of a very tall stacked burger with several patties.">
+          </figure>
+          <div class="menu__body">
+            <h3 class="menu__name">Size Matters</h3>
+            <p class="menu__desc">if one patty won't cut it</p>
+          </div>
+        </li>
+      </ul>
+      <p class="menu__note">Also on the board: drummies, fish tacos, loaded nachos and homemade chili. Ask about today's special — it changes, and it's made from scratch. Most plates run $10–20.</p>
+    </div>
+  </section>
+
+  <!-- 5. WHY STOP IN -->
+  <section class="section why" id="why" aria-labelledby="why-title">
+    <div class="wrap reveal">
+      <p class="eyebrow">Good to know</p>
+      <h2 class="h2" id="why-title">Why Stop In</h2>
+      <ul class="why__grid">
+        <li class="why__item">
+          <h3 class="why__title">Homemade daily specials</h3>
+          <p class="why__desc">made from scratch, different every day</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__title">Trivia night &amp; bar games</h3>
+          <p class="why__desc">pull tabs, darts and a room that gets loud</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__title">Every game on</h3>
+          <p class="why__desc">we'll put your team on if we can</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__title">Daily happy hour</h3>
+          <p class="why__desc">good beer list, better cocktails</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__title">Takeout &amp; curbside</h3>
+          <p class="why__desc">call ahead and we'll have it ready</p>
+        </li>
+        <li class="why__item">
+          <h3 class="why__title">Everyone's welcome</h3>
+          <p class="why__desc">accessible parking and restrooms</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. REVIEWS -->
+  <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="wrap reveal">
+      <p class="eyebrow">Reviews</p>
+      <h2 class="h2" id="reviews-title">What Folks Are Saying</h2>
+      <p class="reviews__badge">⭐ 4.6/5 on Restaurant Guru · ⭐ 4.5/5 on Google · #1 in Ada</p>
+      <ul class="reviews__grid">
+        <li>
+          <figure class="reviews__card">
+            <span class="reviews__stars" aria-hidden="true">★★★★★</span>
+            <blockquote><p>"I had the Jack Daniel's burger with cottage fries. It was hands down the BEST burger I've ever tasted."</p></blockquote>
+          </figure>
+        </li>
+        <li>
+          <figure class="reviews__card">
+            <span class="reviews__stars" aria-hidden="true">★★★★★</span>
+            <blockquote><p>"Wonderful service, scrumptious bloody Mary's and chili good enough to slap ya mama."</p></blockquote>
+          </figure>
+        </li>
+        <li>
+          <figure class="reviews__card">
+            <span class="reviews__stars" aria-hidden="true">★★★★★</span>
+            <blockquote><p>"Great hole in the wall bar... Everything hit the spot."</p></blockquote>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. VISIT -->
+  <section class="section visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap reveal">
+      <p class="eyebrow">Find us</p>
+      <h2 class="h2" id="visit-title">Stop In</h2>
+      <hr class="rule">
+      <div class="visit__grid">
+        <div>
+          <dl class="visit__block">
+            <dt>Address</dt>
+            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Twisted+Sisters+at+Pub+21%2C+107+4th+Ave+W%2C+Ada%2C+MN+56510" rel="noopener noreferrer" target="_blank">107 4th Ave W, Ada, MN 56510</a></dd>
+            <dt>Hours</dt>
+            <dd>Tuesday – Saturday: 11:00 AM – 2:00 AM<br>Sunday &amp; Monday: Closed</dd>
+            <dt>Phone</dt>
+            <dd><a href="tel:+12187843252">(218) 784-3252</a></dd>
+          </dl>
+
+          <form class="form" id="reserve" novalidate>
+            <h3 class="h3 form__title">Call ahead or reserve a table</h3>
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="party">Party size</label>
+              <input type="number" id="party" name="party" min="1" max="20" step="1" inputmode="numeric" aria-describedby="party-hint">
+              <p class="form__hint" id="party-hint">1 to 20 people. Bigger group? Give us a call.</p>
+            </div>
+            <div class="field">
+              <label for="notes">Notes</label>
+              <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Send request</button>
+            <p class="form__hint" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="visit__media">
+          <figure class="map" id="map">
+            <button class="map__facade" type="button" id="mapLoad" aria-label="Load the interactive Google map of 107 4th Ave W, Ada, MN">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MjAgNzIwIiByb2xlPSJpbWciPiA8cmVjdCB3aWR0aD0iNzIwIiBoZWlnaHQ9IjcyMCIgZmlsbD0iI0Y0RThCOCIvPiA8ZyBzdHJva2U9IiNFOEEyMjciIHN0cm9rZS13aWR0aD0iMzAiIG9wYWNpdHk9IjAuNTUiPiA8cGF0aCBkPSJNMCAyNTAgSDcyMCIvPjxwYXRoIGQ9Ik0wIDUwMCBINzIwIi8+PHBhdGggZD0iTTIzMCAwIFY3MjAiLz48cGF0aCBkPSJNNTQwIDAgVjcyMCIvPiA8L2c+IDxnIHN0cm9rZT0iIzdBMUUxRSIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIwLjIyIj4gPHBhdGggZD0iTTAgMTEwIEg3MjAiLz48cGF0aCBkPSJNMCAzNzAgSDcyMCIvPjxwYXRoIGQ9Ik0wIDYyMCBINzIwIi8+IDxwYXRoIGQ9Ik0xMDAgMCBWNzIwIi8+PHBhdGggZD0iTTM4MCAwIFY3MjAiLz48cGF0aCBkPSJNNjYwIDAgVjcyMCIvPiA8L2c+IDxyZWN0IHg9IjI1NSIgeT0iMjcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjIxMCIgZmlsbD0iI0VDRTREMyIgc3Ryb2tlPSIjN0ExRTFFIiBzdHJva2Utd2lkdGg9IjQiLz4gPHRleHQgeD0iMzg1IiB5PSIzMzAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zdHlsZT0iaXRhbGljIiBmb250LXNpemU9IjI2IiBmaWxsPSIjN0ExRTFFIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40dGggQXZlIFc8L3RleHQ+IDx0ZXh0IHg9IjM4NSIgeT0iMzY2IiBmb250LWZhbWlseT0iR2VvcmdpYSwgc2VyaWYiIGZvbnQtc3R5bGU9Iml0YWxpYyIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzdBMUUxRSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QWRhLCBNTjwvdGV4dD4gPHBhdGggZD0iTTM4NSAzOTYgYy00MiAwIC03NiAzNCAtNzYgNzYgYzAgNTUgNzYgMTIyIDc2IDEyMiBzNzYgLTY3IDc2IC0xMjIgYzAgLTQyIC0zNCAtNzYgLTc2IC03NiB6IiBmaWxsPSIjN0ExRTFFIi8+IDxjaXJjbGUgY3g9IjM4NSIgY3k9IjQ3MCIgcj0iMjgiIGZpbGw9IiNFOEEyMjciLz4gPGZpbHRlciBpZD0iZyI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuOSIgbnVtT2N0YXZlcz0iMyIvPjxmZUNvbG9yTWF0cml4IHR5cGU9InNhdHVyYXRlIiB2YWx1ZXM9IjAiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZykiIG9wYWNpdHk9IjAuMDQiLz4gPC9zdmc+" width="720" height="720" loading="lazy" decoding="async" alt="Illustrated map of downtown Ada, Minnesota, marking Twisted Sisters at Pub 21 on 4th Avenue West.">
+              <span class="map__badge" aria-hidden="true">Show the map</span>
+            </button>
+            <div class="map__actions">
+              <a class="btn btn--primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Twisted+Sisters+at+Pub+21%2C+107+4th+Ave+W%2C+Ada%2C+MN+56510" rel="noopener noreferrer" target="_blank">Get Directions</a>
+              <a class="btn btn--secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Twisted+Sisters+at+Pub+21%2C+107+4th+Ave+W%2C+Ada%2C+MN+56510" rel="noopener noreferrer" target="_blank">Open in Google Maps</a>
+            </div>
+            <figcaption class="map__note">Tap "Get Directions" and your phone will take it from there.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINAL CTA -->
+  <section class="section cta" id="order" aria-labelledby="cta-title">
+    <div class="wrap reveal">
+      <h2 class="h2" id="cta-title">Hungry Yet?</h2>
+      <p class="cta__text">Come get a burger the size of your head. Dine in, take it out, or call ahead — we'll have it waiting.</p>
+      <a class="btn btn--primary" href="tel:+12187843252">Call (218) 784-3252</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__logo">Twisted Sisters</p>
+    <p class="footer__row">Twisted Sisters at Pub 21 · 107 4th Ave W, Ada, MN 56510</p>
+    <p class="footer__row"><a href="tel:+12187843252">(218) 784-3252</a></p>
+    <div class="footer__social">
+      <a href="https://www.facebook.com/twistsisterpub21" rel="noopener noreferrer" target="_blank">Facebook: @twistsisterpub21</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var toggle = document.getElementById("navToggle");
+  var list   = document.getElementById("navList");
+  var status = document.getElementById("formStatus");
+
+  toggle.addEventListener("click", function(){
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    toggle.setAttribute("aria-label", open ? "Open navigation menu" : "Close navigation menu");
+    list.classList.toggle("is-open", !open);
+  });
+
+  list.addEventListener("click", function(e){
+    if(e.target.closest("a") && window.matchMedia("(max-width: 767px)").matches){
+      toggle.setAttribute("aria-expanded","false");
+      toggle.setAttribute("aria-label","Open navigation menu");
+      list.classList.remove("is-open");
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true"){
+      toggle.setAttribute("aria-expanded","false");
+      toggle.setAttribute("aria-label","Open navigation menu");
+      list.classList.remove("is-open");
+      toggle.focus();
+    }
+  });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var blocks  = document.querySelectorAll(".reveal");
+
+  if(reduced || !("IntersectionObserver" in window)){
+    blocks.forEach(function(b){ b.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin:"0px 0px -10% 0px", threshold:0.1 });
+    blocks.forEach(function(b){ io.observe(b); });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
+  var targets = links.map(function(l){ return document.querySelector(l.getAttribute("href")); }).filter(Boolean);
+
+  if("IntersectionObserver" in window && targets.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          links.forEach(function(l){
+            l.removeAttribute("aria-current");
+            if(l.getAttribute("href") === "#" + entry.target.id) l.setAttribute("aria-current","true");
+          });
+        }
+      });
+    }, { rootMargin:"-45% 0px -45% 0px" });
+    targets.forEach(function(t){ spy.observe(t); });
+  }
+
+  /* Mapa: carrega o Google Maps só quando o usuário pede */
+  var mapBtn = document.getElementById("mapLoad");
+  mapBtn.addEventListener("click", function(){
+    var frame = document.createElement("iframe");
+    frame.className = "map__frame";
+    frame.src = "https://www.google.com/maps?q=Twisted+Sisters+at+Pub+21,+107+4th+Ave+W,+Ada,+MN+56510&output=embed";
+    frame.loading = "lazy";
+    frame.title = "Google map showing Twisted Sisters at Pub 21, 107 4th Ave W, Ada, MN";
+    frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+    frame.setAttribute("allowfullscreen", "");
+    mapBtn.replaceWith(frame);
+  });
+
+  var form = document.getElementById("reserve");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){
+      status.textContent = "Please add your name and a phone number.";
+      var invalid = form.querySelector(":invalid");
+      if(invalid) invalid.focus();
+      return;
+    }
+    status.textContent = "Request sent. We'll ring you back shortly.";
+    form.reset();
+  });
+})();
+</script>
+
+</body>
+</html>
